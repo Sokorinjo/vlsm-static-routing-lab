@@ -2,7 +2,7 @@
 This lab demonstrates the design, implementation, and verification of an optimal **Variable Length Subnet Mask (VLSM)** addressing scheme and **IPv4 static routing** across four Local Area Networks (LANs) and a point-to-point WAN link using the `192.168.5.0/24` address space.
 
 ### Network Topology
-![Network Topology](topology/VSLM diagram.drawio.png)
+![Network Topology](topology/VSLM%20diagram.drawio.png)
 
 ---
 
