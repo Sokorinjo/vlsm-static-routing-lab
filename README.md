@@ -40,50 +40,194 @@ Subnets were allocated from largest to smallest host requirement to eliminate wa
 
 ### R1 Configuration
 ```ios
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
 hostname R1
 !
+!
+!
+!
+!
+!
+!
+!
+no ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524EEF7-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
 interface GigabitEthernet0/0
- description LAN 1 Gateway
+ description ## to SW1 ##
  ip address 192.168.5.190 255.255.255.192
- no shutdown
+ duplex auto
+ speed auto
 !
 interface GigabitEthernet0/1
- description LAN 2 Gateway
+ description ## to SW2 ##
  ip address 192.168.5.126 255.255.255.128
- no shutdown
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
 !
 interface GigabitEthernet0/0/0
- description WAN Link to R2
+ description ## to R2 ##
  ip address 192.168.5.225 255.255.255.252
- no shutdown
 !
-ip route 192.168.5.192 255.255.255.240 192.168.5.226
-ip route 192.168.5.208 255.255.255.240 192.168.5.226
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+ip route 192.168.5.208 255.255.255.240 192.168.5.226 
+ip route 192.168.5.192 255.255.255.240 192.168.5.226 
+!
+ip flow-export version 9
+!
+!
+!
+no cdp run
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
 !
 end
 ```
 
 ### R2 Configuration
 ```ios
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
 hostname R2
 !
+!
+!
+!
+!
+!
+!
+!
+no ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524ERKC-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
 interface GigabitEthernet0/0
- description LAN 3 Gateway
+ description ## to SW3 ##
  ip address 192.168.5.206 255.255.255.240
- no shutdown
+ duplex auto
+ speed auto
 !
 interface GigabitEthernet0/1
- description LAN 4 Gateway
+ description ## to SW4 ##
  ip address 192.168.5.222 255.255.255.240
- no shutdown
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
 !
 interface GigabitEthernet0/0/0
- description WAN Link to R1
+ description ## to R1 ##
  ip address 192.168.5.226 255.255.255.252
- no shutdown
 !
-ip route 192.168.5.0 255.255.255.128 192.168.5.225
-ip route 192.168.5.128 255.255.255.192 192.168.5.225
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+ip route 192.168.5.128 255.255.255.192 192.168.5.225 
+ip route 192.168.5.0 255.255.255.128 192.168.5.225 
+ip route 192.168.5.128 255.255.255.192 192.168.5.255 
+ip route 192.168.5.0 255.255.255.128 192.168.5.255 
+!
+ip flow-export version 9
+!
+!
+!
+no cdp run
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
 !
 end
 ```
